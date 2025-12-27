@@ -1,50 +1,81 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A → 1.0.0 (initial constitution)
+Modified principles: N/A (new)
+Added sections: Purpose & Scope, Development Approach
+Removed sections: N/A
+Templates requiring updates:
+  ✅ plan-template.md - Constitution Check section aligns with Safety & Compliance principle
+  ✅ spec-template.md - No constitution-specific constraints identified
+  ✅ tasks-template.md - No constitution-specific task types identified
+Follow-up TODOs: None
+-->
+
+# Supplement Steward Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Safety & Compliance (NON-NEGOTIABLE)
+This application provides informational guidance only; it is NOT a medical device and does NOT provide medical advice, diagnosis, treatment, or prescription. All claims MUST be cited from reputable sources (NIH ODS, NCCIH, MedlinePlus, FDA). Uncertainty or conflicting evidence MUST be clearly stated. The system MUST NEVER recommend stopping prescribed medication. Sensitive data storage MUST be minimized. Rationale: Legal and ethical compliance is paramount for health-related applications; failure to maintain clear boundaries risks user harm and regulatory violations.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Explainability & Citations
+Every decision support output MUST include citations, timestamps, and versioned findings. Rationale: Users need to understand the basis for guidance and verify information independently; explainability builds trust and enables informed decision-making.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Label-First Data Model
+Supplement data MUST originate from label information. The system MUST prioritize label extraction accuracy and human verification of extracted data. Rationale: Labels are the authoritative source of product information; starting from labels ensures accuracy and traceability.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Human Verification
+All extracted label data MUST be subject to human review and verification before being used for decision support. Rationale: Automated extraction may contain errors; human verification ensures data quality and safety.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Technical Constraints
+The application MUST use Streamlit UI, Python backend, and SQLite persistence (MVP). Label extraction MUST use OpenAI Vision API. Architecture MUST be modular to support future scaling. Rationale: These constraints define the MVP technical stack and ensure consistency across development.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Purpose & Scope
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Purpose:**
+- Maintain a structured inventory of supplements based on label data.
+- Provide non-diagnostic decision support around timing, co-usage, and safety considerations.
+- Periodically re-evaluate supplements as research and guidance evolve.
+- Ensure explainability through citations, timestamps, and versioned findings.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Non-goals:**
+- Not a medical device.
+- No diagnosis, treatment, or prescription.
+- No personalized dosing recommendations.
+- No claims of supplement efficacy beyond cited sources.
+- No e-commerce or affiliate functionality.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Users and Personas:**
+- Individual supplement users (5–25 supplements).
+- Caregivers managing supplements for others.
+- Future: shared templates or "stacks" (non-medical).
+
+**Definition of Done (MVP):**
+- User can add supplements from label images.
+- User can view an inventory and daily schedule.
+- App flags basic co-usage/timing concerns with citations.
+- App performs a research freshness check with deltas.
+
+## Development Approach
+
+**Product Principles:**
+- Label-first data model.
+- Explainability-first UX.
+- Human verification of extracted data.
+- Incremental automation.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. Amendments require:
+1. Documentation of the proposed change and rationale.
+2. Review of impact on existing features and templates.
+3. Update to version number following semantic versioning:
+   - MAJOR: Backward incompatible governance/principle removals or redefinitions.
+   - MINOR: New principle/section added or materially expanded guidance.
+   - PATCH: Clarifications, wording, typo fixes, non-semantic refinements.
+4. Propagation of changes to dependent templates and documentation.
+5. Update to LAST_AMENDED_DATE.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All PRs and reviews MUST verify compliance with constitution principles. The Constitution Check gate in plan-template.md MUST be passed before Phase 0 research and re-checked after Phase 1 design. Complexity that violates principles MUST be justified in the Complexity Tracking section.
+
+**Version**: 1.0.0 | **Ratified**: 2025-12-27 | **Last Amended**: 2025-12-27
